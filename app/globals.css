@@ -1,38 +1,97 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+  /*fundo*/
+  --bg-main: #0f0f1a;
+  --bg-surface: #1a1a2e;
+
+  /*cores principais*/
+  --primary: #7c3aed;
+  --primary-light: #a78bfa;
+
+  /*suporte*/
+  --border: #2a2a40;
+
+  /*texto*/
+  --text-main: #e4e4e7;
+  --text-muted: #9ca3af;
+
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+/*@media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+}*/
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg-main);
+  color: var(--text-main);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .input {
-  @apply w-full p-2 rounded-md
-  bg-[#0f0f1a]
-  border border-purple-700/40
-  text-gray-200
-  placeholder-gray-500
-  focus:outline-none
-  focus:ring-2
-  focus:ring-purple-500
-  transition-all duration-200 ease-in-out;
+  @apply w-full p-2 rounded-md transition-all duration-200;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+
+}
+.input::placeholder{
+  color: var(--text-muted);
+}
+.input:focus{
+  outline:none;
+  box-shadow:0 0 0 2px var(--primary);
+}
+.input:hover{
+  border:1px solid var(--primary);
+  transform: translateY(-2px);
+}
+.button{
+  @apply w-24 p-2 rounded-md transition-all duration-200;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+.button::placeholder{
+  color:var(--text-muted)
+}
+.button:hover{
+  border:1px solid var(--primary);
+  transform: translateY(-2px);
+}
+.card{
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  @apply rounded-2xl p-6;
+}
+.card:hover{
+  border:1px solid var(--primary);
+  transform: translateY(-2px);
+}
+.container{
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  @apply rounded-2xl p-6;
+}
+.frete-option{
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+.frete-option.selected{
+  border: 1px solid var(--primary);
+  background: rgba(124, 58, 237, 0.1);
+}
+.frete-option:hover{
+  border:1px solid var(--primary);
 }

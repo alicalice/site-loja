@@ -1,11 +1,23 @@
 'use client'
+
+import { useCart } from "@/Context/CartContext";
 import { useRouter } from "next/navigation";
 
 export default function ProductCard({produto}:any){
 
     const router = useRouter();
 
+    const {setProduto} = useCart();
+
     function comprar(){
+
+        setProduto({
+            id: produto.id,
+            title: produto.title,
+            preco: produto.preco,
+            image: produto.image
+        })
+
         router.push('./checkout')
     }
 
@@ -22,7 +34,7 @@ export default function ProductCard({produto}:any){
 
             <p className="text-green-600 font-bold">R${produto.price}</p>
 
-            <button className="input">Comprar</button>
+            <button onClick={comprar} className="input">Comprar</button>
         </div>
     )
 }

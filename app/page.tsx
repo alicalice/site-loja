@@ -19,9 +19,9 @@ export default function Home(){
   return(
     <main className="p-10">
       <h1 className="text-2xl font-bold mb-6">Minha Loja</h1>
-      <div>
+      <div className="container grid grid-cols-4 gap-6">
         {produtos.map((p:any)=>(
-          <ProductCard key={p.id} produto={p}/>
+          <ProductCard className='card ' key={p.id} produto={p}/>
         ))}
       </div>
     </main>
